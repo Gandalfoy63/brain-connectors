@@ -5,6 +5,7 @@ Ready-made connectors for [Brain](https://github.com/Gandalfoy63)'s assistant: e
 | Connector                            | Kind     | What the assistant can do                                        |
 | ------------------------------------ | -------- | ---------------------------------------------------------------- |
 | [Proxmox VE](connectors/proxmox)     | REST API | Read nodes, VMs, containers and storage; start and stop machines |
+| [Freebox](connectors/freebox)        | REST API | Read the internet link, devices on the network, DHCP, Wi-Fi and calls |
 
 ## Use it in Brain
 
@@ -30,4 +31,4 @@ An entry never holds a token or anything about one house: addresses are examples
 
 ## Logos
 
-Logos are trademarks of their owners, shown only to name their service. The Proxmox and Portainer marks come from [Simple Icons](https://simpleicons.org).
+Logos are trademarks of their owners, shown only to name their service. The Proxmox and Portainer marks come from [Simple Icons](https://simpleicons.org). The Freebox has no mark there, so its logo is the [Lucide](https://lucide.dev) router icon (ISC license).

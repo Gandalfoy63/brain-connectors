@@ -1,0 +1,170 @@
+{
+  "name": "freebox",
+  "label": "Freebox",
+  "description": {
+    "fr": "La connexion internet, le réseau local, les appareils connus, le DHCP, le Wi-Fi et le journal d'appels de la Freebox, en lecture.",
+    "en": "The Freebox's internet link, local network, known devices, DHCP, Wi-Fi and call log, read only."
+  },
+  "url": "http://mafreebox.freebox.fr",
+  "isUrlExample": true,
+  "auth": "FREEBOX_SESSION",
+  "headerName": null,
+  "valuePrefix": null,
+  "docsUrl": "https://github.com/Gandalfoy63/brain-connectors/tree/main/connectors/freebox",
+  "kind": "HTTP_API",
+  "operations": [
+    {
+      "name": "connection_status",
+      "description": "The internet link: state, media, public IPv4 and IPv6, current and maximum rates. Start here.",
+      "method": "GET",
+      "path": "/api/v4/connection/",
+      "parameters": []
+    },
+    {
+      "name": "connection_config",
+      "description": "The connection settings: ping answer, remote access, WOL, ADBlock.",
+      "method": "GET",
+      "path": "/api/v4/connection/config/",
+      "parameters": []
+    },
+    {
+      "name": "ftth_status",
+      "description": "The fiber link: SFP presence, power and signal.",
+      "method": "GET",
+      "path": "/api/v4/connection/ftth/",
+      "parameters": []
+    },
+    {
+      "name": "xdsl_status",
+      "description": "The DSL link: modulation, rates, noise margins and errors.",
+      "method": "GET",
+      "path": "/api/v4/connection/xdsl/",
+      "parameters": []
+    },
+    {
+      "name": "ipv6_config",
+      "description": "The IPv6 settings and delegations.",
+      "method": "GET",
+      "path": "/api/v4/connection/ipv6/config/",
+      "parameters": []
+    },
+    {
+      "name": "system_info",
+      "description": "The box: model, firmware, uptime, temperatures and fan speed.",
+      "method": "GET",
+      "path": "/api/v4/system/",
+      "parameters": []
+    },
+    {
+      "name": "lan_config",
+      "description": "The local network: the box's IP, its name and the network mode.",
+      "method": "GET",
+      "path": "/api/v4/lan/config/",
+      "parameters": []
+    },
+    {
+      "name": "lan_interfaces",
+      "description": "The interfaces the LAN browser knows, with their host count.",
+      "method": "GET",
+      "path": "/api/v4/lan/browser/interfaces/",
+      "parameters": []
+    },
+    {
+      "name": "lan_hosts",
+      "description": "Every device seen on an interface: name, type, vendor, MAC, IPs, last seen, reachable.",
+      "method": "GET",
+      "path": "/api/v4/lan/browser/{interface}/",
+      "parameters": [
+        {
+          "name": "interface",
+          "description": "An interface name from lan_interfaces, such as pub.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "lan_host",
+      "description": "One device on an interface.",
+      "method": "GET",
+      "path": "/api/v4/lan/browser/{interface}/{hostid}/",
+      "parameters": [
+        {
+          "name": "interface",
+          "description": "An interface name from lan_interfaces, such as pub.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "hostid",
+          "description": "A host id from lan_hosts, such as ether-a4:b1:c2:d3:e4:f5.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "dhcp_config",
+      "description": "The DHCP server: range, gateway, DNS servers.",
+      "method": "GET",
+      "path": "/api/v4/dhcp/config/",
+      "parameters": []
+    },
+    {
+      "name": "dhcp_leases",
+      "description": "The addresses the DHCP server lent, with each device's MAC and hostname.",
+      "method": "GET",
+      "path": "/api/v4/dhcp/dynamic_lease/",
+      "parameters": []
+    },
+    {
+      "name": "dhcp_static_leases",
+      "description": "The addresses reserved for given MACs.",
+      "method": "GET",
+      "path": "/api/v4/dhcp/static_lease/",
+      "parameters": []
+    },
+    {
+      "name": "wifi_config",
+      "description": "The Wi-Fi state and global settings.",
+      "method": "GET",
+      "path": "/api/v2/wifi/config/",
+      "parameters": []
+    },
+    {
+      "name": "wifi_access_points",
+      "description": "The Wi-Fi radios with their band, channel and state.",
+      "method": "GET",
+      "path": "/api/v2/wifi/ap/",
+      "parameters": []
+    },
+    {
+      "name": "wifi_stations",
+      "description": "The devices connected to one Wi-Fi radio, with signal and rates.",
+      "method": "GET",
+      "path": "/api/v2/wifi/ap/{id}/stations/",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "An access point id from wifi_access_points, such as 0.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "wifi_networks",
+      "description": "The Wi-Fi networks (BSS) the box broadcasts.",
+      "method": "GET",
+      "path": "/api/v2/wifi/bss/",
+      "parameters": []
+    },
+    {
+      "name": "call_log",
+      "description": "The phone line's calls: number, name, type, date and duration. Needs the calls permission.",
+      "method": "GET",
+      "path": "/api/v4/call/log/",
+      "parameters": []
+    }
+  ]
+}
