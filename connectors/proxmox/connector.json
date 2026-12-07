@@ -1,0 +1,228 @@
+{
+  "name": "proxmox",
+  "label": "Proxmox VE",
+  "description": {
+    "fr": "Les nœuds, machines virtuelles, conteneurs et stockages du cluster Proxmox, avec le démarrage et l'arrêt des machines.",
+    "en": "The Proxmox cluster's nodes, virtual machines, containers and storage, with starting and stopping machines."
+  },
+  "url": "https://192.168.1.10:8006",
+  "isUrlExample": true,
+  "auth": "HEADER",
+  "headerName": "Authorization",
+  "valuePrefix": "PVEAPIToken=",
+  "docsUrl": "https://github.com/Gandalfoy63/brain-connectors/tree/main/connectors/proxmox",
+  "kind": "HTTP_API",
+  "operations": [
+    {
+      "name": "cluster_resources",
+      "description": "Lists every VM, container, node and storage of the cluster with its state and usage. Start here.",
+      "method": "GET",
+      "path": "/api2/json/cluster/resources",
+      "parameters": [
+        {
+          "name": "type",
+          "description": "Only one kind: vm, storage, node or sdn.",
+          "location": "QUERY",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "name": "cluster_status",
+      "description": "The cluster's nodes and quorum.",
+      "method": "GET",
+      "path": "/api2/json/cluster/status",
+      "parameters": []
+    },
+    {
+      "name": "version",
+      "description": "The Proxmox VE version.",
+      "method": "GET",
+      "path": "/api2/json/version",
+      "parameters": []
+    },
+    {
+      "name": "list_nodes",
+      "description": "Lists the nodes with their state, CPU and memory.",
+      "method": "GET",
+      "path": "/api2/json/nodes",
+      "parameters": []
+    },
+    {
+      "name": "node_status",
+      "description": "One node's CPU, memory, uptime and kernel.",
+      "method": "GET",
+      "path": "/api2/json/nodes/{node}/status",
+      "parameters": [
+        {
+          "name": "node",
+          "description": "The node's name, such as pve.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "list_vms",
+      "description": "Lists one node's virtual machines.",
+      "method": "GET",
+      "path": "/api2/json/nodes/{node}/qemu",
+      "parameters": [
+        {
+          "name": "node",
+          "description": "The node's name, such as pve.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "list_containers",
+      "description": "Lists one node's LXC containers.",
+      "method": "GET",
+      "path": "/api2/json/nodes/{node}/lxc",
+      "parameters": [
+        {
+          "name": "node",
+          "description": "The node's name, such as pve.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "list_storage",
+      "description": "Lists one node's storage with its used and free space.",
+      "method": "GET",
+      "path": "/api2/json/nodes/{node}/storage",
+      "parameters": [
+        {
+          "name": "node",
+          "description": "The node's name, such as pve.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "vm_status",
+      "description": "One virtual machine's current state and usage.",
+      "method": "GET",
+      "path": "/api2/json/nodes/{node}/qemu/{vmid}/status/current",
+      "parameters": [
+        {
+          "name": "node",
+          "description": "The node's name, such as pve.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "vmid",
+          "description": "The VM or container id, such as 100.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "start_vm",
+      "description": "Starts a virtual machine.",
+      "method": "POST",
+      "path": "/api2/json/nodes/{node}/qemu/{vmid}/status/start",
+      "parameters": [
+        {
+          "name": "node",
+          "description": "The node's name, such as pve.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "vmid",
+          "description": "The VM or container id, such as 100.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "shutdown_vm",
+      "description": "Shuts a virtual machine down cleanly.",
+      "method": "POST",
+      "path": "/api2/json/nodes/{node}/qemu/{vmid}/status/shutdown",
+      "parameters": [
+        {
+          "name": "node",
+          "description": "The node's name, such as pve.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "vmid",
+          "description": "The VM or container id, such as 100.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "container_status",
+      "description": "One container's current state and usage.",
+      "method": "GET",
+      "path": "/api2/json/nodes/{node}/lxc/{vmid}/status/current",
+      "parameters": [
+        {
+          "name": "node",
+          "description": "The node's name, such as pve.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "vmid",
+          "description": "The VM or container id, such as 100.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "start_container",
+      "description": "Starts a container.",
+      "method": "POST",
+      "path": "/api2/json/nodes/{node}/lxc/{vmid}/status/start",
+      "parameters": [
+        {
+          "name": "node",
+          "description": "The node's name, such as pve.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "vmid",
+          "description": "The VM or container id, such as 100.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "shutdown_container",
+      "description": "Shuts a container down cleanly.",
+      "method": "POST",
+      "path": "/api2/json/nodes/{node}/lxc/{vmid}/status/shutdown",
+      "parameters": [
+        {
+          "name": "node",
+          "description": "The node's name, such as pve.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "vmid",
+          "description": "The VM or container id, such as 100.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    }
+  ]
+}
