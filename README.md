@@ -6,6 +6,7 @@ Ready-made connectors for [Brain](https://github.com/Gandalfoy63)'s assistant: e
 | ------------------------------------ | -------- | ---------------------------------------------------------------- |
 | [Proxmox VE](connectors/proxmox)     | REST API | Read nodes, VMs, containers and storage; start and stop machines |
 | [Freebox](connectors/freebox)        | REST API | Read the internet link, devices on the network, DHCP, Wi-Fi and calls |
+| [Portainer](connectors/portainer)    | REST API | Read environments, stacks and containers; start, stop and restart them |
 
 ## Use it in Brain
 

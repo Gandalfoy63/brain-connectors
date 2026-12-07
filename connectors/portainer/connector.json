@@ -1,0 +1,247 @@
+{
+  "name": "portainer",
+  "label": "Portainer",
+  "description": {
+    "fr": "Les environnements Docker de Portainer, leurs stacks et leurs conteneurs, avec le démarrage, l'arrêt et le redémarrage.",
+    "en": "Portainer's Docker environments, their stacks and containers, with starting, stopping and restarting."
+  },
+  "url": "https://docker.lan:9443",
+  "isUrlExample": true,
+  "auth": "HEADER",
+  "headerName": "X-API-Key",
+  "valuePrefix": null,
+  "docsUrl": "https://github.com/Gandalfoy63/brain-connectors/tree/main/connectors/portainer",
+  "kind": "HTTP_API",
+  "operations": [
+    {
+      "name": "list_environments",
+      "description": "Lists the environments (Docker hosts) with their status and a snapshot of their containers, stacks and volumes. Start here.",
+      "method": "GET",
+      "path": "/api/endpoints",
+      "parameters": [
+        {
+          "name": "search",
+          "description": "Only environments whose name contains this text.",
+          "location": "QUERY",
+          "isRequired": false
+        },
+        {
+          "name": "excludeSnapshots",
+          "description": "true to leave out the snapshots, for a shorter answer.",
+          "location": "QUERY",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "name": "environment",
+      "description": "One environment with its latest snapshot.",
+      "method": "GET",
+      "path": "/api/endpoints/{environment}",
+      "parameters": [
+        {
+          "name": "environment",
+          "description": "An environment id from list_environments, such as 1.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "environment_dashboard",
+      "description": "One Docker environment's counts: containers running and stopped, images, volumes, networks, stacks.",
+      "method": "GET",
+      "path": "/api/docker/{environment}/dashboard",
+      "parameters": [
+        {
+          "name": "environment",
+          "description": "An environment id from list_environments, such as 1.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "list_containers",
+      "description": "The containers of one environment with image, state, status and ports (Docker's ContainerList).",
+      "method": "GET",
+      "path": "/api/endpoints/{environment}/docker/containers/json",
+      "parameters": [
+        {
+          "name": "environment",
+          "description": "An environment id from list_environments, such as 1.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "all",
+          "description": "true to include stopped containers.",
+          "location": "QUERY",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "name": "container",
+      "description": "One container in detail: configuration, state, health, mounts and networks (Docker's ContainerInspect).",
+      "method": "GET",
+      "path": "/api/endpoints/{environment}/docker/containers/{container}/json",
+      "parameters": [
+        {
+          "name": "environment",
+          "description": "An environment id from list_environments, such as 1.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "container",
+          "description": "A container id or name, such as jellyfin.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "start_container",
+      "description": "Starts a container.",
+      "method": "POST",
+      "path": "/api/endpoints/{environment}/docker/containers/{container}/start",
+      "parameters": [
+        {
+          "name": "environment",
+          "description": "An environment id from list_environments, such as 1.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "container",
+          "description": "A container id or name, such as jellyfin.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "stop_container",
+      "description": "Stops a container.",
+      "method": "POST",
+      "path": "/api/endpoints/{environment}/docker/containers/{container}/stop",
+      "parameters": [
+        {
+          "name": "environment",
+          "description": "An environment id from list_environments, such as 1.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "container",
+          "description": "A container id or name, such as jellyfin.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "restart_container",
+      "description": "Restarts a container.",
+      "method": "POST",
+      "path": "/api/endpoints/{environment}/docker/containers/{container}/restart",
+      "parameters": [
+        {
+          "name": "environment",
+          "description": "An environment id from list_environments, such as 1.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "container",
+          "description": "A container id or name, such as jellyfin.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "list_stacks",
+      "description": "Lists the stacks with their environment, status and type.",
+      "method": "GET",
+      "path": "/api/stacks",
+      "parameters": []
+    },
+    {
+      "name": "stack",
+      "description": "One stack.",
+      "method": "GET",
+      "path": "/api/stacks/{id}",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "A stack id from list_stacks.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "stack_file",
+      "description": "One stack's Compose file.",
+      "method": "GET",
+      "path": "/api/stacks/{id}/file",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "A stack id from list_stacks.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "start_stack",
+      "description": "Starts a stopped stack.",
+      "method": "POST",
+      "path": "/api/stacks/{id}/start",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "A stack id from list_stacks.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "endpointId",
+          "description": "The environment id the stack belongs to, its EndpointId in list_stacks.",
+          "location": "QUERY",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "stop_stack",
+      "description": "Stops a running stack.",
+      "method": "POST",
+      "path": "/api/stacks/{id}/stop",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "A stack id from list_stacks.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "endpointId",
+          "description": "The environment id the stack belongs to, its EndpointId in list_stacks.",
+          "location": "QUERY",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Portainer's version, and whether an update is available.",
+      "method": "GET",
+      "path": "/api/system/version",
+      "parameters": []
+    }
+  ]
+}
