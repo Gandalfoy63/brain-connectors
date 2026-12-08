@@ -2,8 +2,8 @@
   "name": "freebox",
   "label": "Freebox",
   "description": {
-    "fr": "La connexion internet, le réseau local, les appareils connus, le DHCP, le Wi-Fi et le journal d'appels de la Freebox, en lecture.",
-    "en": "The Freebox's internet link, local network, known devices, DHCP, Wi-Fi and call log, read only."
+    "fr": "La connexion internet, le réseau local, les appareils, le DHCP, le Wi-Fi et le journal d'appels de la Freebox ; ouvre des ports, réserve des adresses, renomme et réveille des appareils, coupe le Wi-Fi ou redémarre la box.",
+    "en": "The Freebox's internet link, local network, devices, DHCP, Wi-Fi and call log; opens ports, reserves addresses, renames and wakes devices, turns the Wi-Fi off or reboots the box."
   },
   "url": "http://mafreebox.freebox.fr",
   "isUrlExample": true,
@@ -18,56 +18,64 @@
       "description": "The internet link: state, media, public IPv4 and IPv6, current and maximum rates. Start here.",
       "method": "GET",
       "path": "/api/v4/connection/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "connection_config",
       "description": "The connection settings: ping answer, remote access, WOL, ADBlock.",
       "method": "GET",
       "path": "/api/v4/connection/config/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "ftth_status",
       "description": "The fiber link: SFP presence, power and signal.",
       "method": "GET",
       "path": "/api/v4/connection/ftth/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "xdsl_status",
       "description": "The DSL link: modulation, rates, noise margins and errors.",
       "method": "GET",
       "path": "/api/v4/connection/xdsl/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "ipv6_config",
       "description": "The IPv6 settings and delegations.",
       "method": "GET",
       "path": "/api/v4/connection/ipv6/config/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "system_info",
       "description": "The box: model, firmware, uptime, temperatures and fan speed.",
       "method": "GET",
       "path": "/api/v4/system/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "lan_config",
       "description": "The local network: the box's IP, its name and the network mode.",
       "method": "GET",
       "path": "/api/v4/lan/config/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "lan_interfaces",
       "description": "The interfaces the LAN browser knows, with their host count.",
       "method": "GET",
       "path": "/api/v4/lan/browser/interfaces/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "lan_hosts",
@@ -81,7 +89,8 @@
           "location": "PATH",
           "isRequired": true
         }
-      ]
+      ],
+      "risk": "LOW"
     },
     {
       "name": "lan_host",
@@ -101,42 +110,48 @@
           "location": "PATH",
           "isRequired": true
         }
-      ]
+      ],
+      "risk": "LOW"
     },
     {
       "name": "dhcp_config",
       "description": "The DHCP server: range, gateway, DNS servers.",
       "method": "GET",
       "path": "/api/v4/dhcp/config/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "dhcp_leases",
       "description": "The addresses the DHCP server lent, with each device's MAC and hostname.",
       "method": "GET",
       "path": "/api/v4/dhcp/dynamic_lease/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "dhcp_static_leases",
       "description": "The addresses reserved for given MACs.",
       "method": "GET",
       "path": "/api/v4/dhcp/static_lease/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "wifi_config",
       "description": "The Wi-Fi state and global settings.",
       "method": "GET",
       "path": "/api/v2/wifi/config/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "wifi_access_points",
       "description": "The Wi-Fi radios with their band, channel and state.",
       "method": "GET",
       "path": "/api/v2/wifi/ap/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "wifi_stations",
@@ -150,21 +165,286 @@
           "location": "PATH",
           "isRequired": true
         }
-      ]
+      ],
+      "risk": "LOW"
     },
     {
       "name": "wifi_networks",
       "description": "The Wi-Fi networks (BSS) the box broadcasts.",
       "method": "GET",
       "path": "/api/v2/wifi/bss/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
     },
     {
       "name": "call_log",
       "description": "The phone line's calls: number, name, type, date and duration. Needs the calls permission.",
       "method": "GET",
       "path": "/api/v4/call/log/",
-      "parameters": []
+      "parameters": [],
+      "risk": "LOW"
+    },
+    {
+      "name": "list_port_forwards",
+      "description": "The port forwards: public ports, the device and port they reach, protocol, on or off.",
+      "method": "GET",
+      "path": "/api/v4/fw/redir/",
+      "parameters": [],
+      "risk": "LOW"
+    },
+    {
+      "name": "add_port_forward",
+      "description": "Opens public ports to a device on the network. Only when the person asked for this forward.",
+      "method": "POST",
+      "path": "/api/v4/fw/redir/",
+      "parameters": [
+        {
+          "name": "lan_ip",
+          "description": "The device that receives the traffic, such as 192.168.1.42.",
+          "location": "BODY",
+          "isRequired": true
+        },
+        {
+          "name": "lan_port",
+          "description": "The first port on that device, such as 443.",
+          "location": "BODY",
+          "isRequired": true
+        },
+        {
+          "name": "wan_port_start",
+          "description": "The first public port, such as 443.",
+          "location": "BODY",
+          "isRequired": true
+        },
+        {
+          "name": "wan_port_end",
+          "description": "The last public port; the same as wan_port_start for one port.",
+          "location": "BODY",
+          "isRequired": true
+        },
+        {
+          "name": "ip_proto",
+          "description": "tcp or udp.",
+          "location": "BODY",
+          "isRequired": true
+        },
+        {
+          "name": "enabled",
+          "description": "true to forward now, false to keep the rule off.",
+          "location": "BODY",
+          "isRequired": true
+        },
+        {
+          "name": "src_ip",
+          "description": "Only from this public address; 0.0.0.0 for any.",
+          "location": "BODY",
+          "isRequired": false
+        },
+        {
+          "name": "comment",
+          "description": "What the forward is for, such as Brain HTTPS.",
+          "location": "BODY",
+          "isRequired": false
+        }
+      ],
+      "risk": "MEDIUM"
+    },
+    {
+      "name": "update_port_forward",
+      "description": "Changes a port forward, such as turning it off with enabled false. Send only the fields to change.",
+      "method": "PUT",
+      "path": "/api/v4/fw/redir/{redir_id}",
+      "parameters": [
+        {
+          "name": "redir_id",
+          "description": "A port forward id from list_port_forwards, such as 3.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "lan_ip",
+          "description": "The device that receives the traffic, such as 192.168.1.42.",
+          "location": "BODY",
+          "isRequired": false
+        },
+        {
+          "name": "lan_port",
+          "description": "The first port on that device, such as 443.",
+          "location": "BODY",
+          "isRequired": false
+        },
+        {
+          "name": "wan_port_start",
+          "description": "The first public port, such as 443.",
+          "location": "BODY",
+          "isRequired": false
+        },
+        {
+          "name": "wan_port_end",
+          "description": "The last public port; the same as wan_port_start for one port.",
+          "location": "BODY",
+          "isRequired": false
+        },
+        {
+          "name": "ip_proto",
+          "description": "tcp or udp.",
+          "location": "BODY",
+          "isRequired": false
+        },
+        {
+          "name": "enabled",
+          "description": "true to forward now, false to keep the rule off.",
+          "location": "BODY",
+          "isRequired": false
+        },
+        {
+          "name": "src_ip",
+          "description": "Only from this public address; 0.0.0.0 for any.",
+          "location": "BODY",
+          "isRequired": false
+        },
+        {
+          "name": "comment",
+          "description": "What the forward is for, such as Brain HTTPS.",
+          "location": "BODY",
+          "isRequired": false
+        }
+      ],
+      "risk": "MEDIUM"
+    },
+    {
+      "name": "delete_port_forward",
+      "description": "Removes a port forward; its public ports close.",
+      "method": "DELETE",
+      "path": "/api/v4/fw/redir/{redir_id}",
+      "parameters": [
+        {
+          "name": "redir_id",
+          "description": "A port forward id from list_port_forwards, such as 3.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ],
+      "risk": "MEDIUM"
+    },
+    {
+      "name": "add_static_lease",
+      "description": "Reserves an address for a device by its MAC, used from its next DHCP renewal.",
+      "method": "POST",
+      "path": "/api/v4/dhcp/static_lease/",
+      "parameters": [
+        {
+          "name": "mac",
+          "description": "The device's MAC address, such as 00:24:d4:7e:00:4c.",
+          "location": "BODY",
+          "isRequired": true
+        },
+        {
+          "name": "ip",
+          "description": "The address to reserve, inside the LAN, such as 192.168.1.42.",
+          "location": "BODY",
+          "isRequired": true
+        },
+        {
+          "name": "comment",
+          "description": "Whose address it is, such as NAS.",
+          "location": "BODY",
+          "isRequired": false
+        }
+      ],
+      "risk": "LOW"
+    },
+    {
+      "name": "delete_static_lease",
+      "description": "Removes an address reservation; the device may get another address at its next renewal.",
+      "method": "DELETE",
+      "path": "/api/v4/dhcp/static_lease/{id}",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "A reservation id from dhcp_static_leases: the device's MAC, such as 00:24:d4:7e:00:4c.",
+          "location": "PATH",
+          "isRequired": true
+        }
+      ],
+      "risk": "MEDIUM"
+    },
+    {
+      "name": "rename_device",
+      "description": "Gives a device the name the box shows for it.",
+      "method": "PUT",
+      "path": "/api/v4/lan/browser/{interface}/{hostid}/",
+      "parameters": [
+        {
+          "name": "interface",
+          "description": "An interface name from lan_interfaces, such as pub.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "hostid",
+          "description": "A host id from lan_hosts, such as ether-00:24:d4:7e:00:4c.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "primary_name",
+          "description": "The new name, such as NAS du salon.",
+          "location": "BODY",
+          "isRequired": true
+        }
+      ],
+      "risk": "LOW"
+    },
+    {
+      "name": "wake_device",
+      "description": "Sends a Wake on LAN packet to start a device that is off.",
+      "method": "POST",
+      "path": "/api/v4/lan/wol/{interface}/",
+      "parameters": [
+        {
+          "name": "interface",
+          "description": "An interface name from lan_interfaces, such as pub.",
+          "location": "PATH",
+          "isRequired": true
+        },
+        {
+          "name": "mac",
+          "description": "The device's MAC address, such as 00:24:d4:7e:00:4c.",
+          "location": "BODY",
+          "isRequired": true
+        },
+        {
+          "name": "password",
+          "description": "The device's Wake on LAN password; leave it out when it has none.",
+          "location": "BODY",
+          "isRequired": false
+        }
+      ],
+      "risk": "LOW"
+    },
+    {
+      "name": "set_wifi",
+      "description": "Turns the whole Wi-Fi on or off. Off cuts every wireless device, maybe the person's own.",
+      "method": "PUT",
+      "path": "/api/v2/wifi/config/",
+      "parameters": [
+        {
+          "name": "enabled",
+          "description": "true to turn the Wi-Fi on, false to turn it off.",
+          "location": "BODY",
+          "isRequired": true
+        }
+      ],
+      "risk": "HIGH"
+    },
+    {
+      "name": "reboot",
+      "description": "Restarts the box: internet, Wi-Fi, TV and phone stop for a few minutes.",
+      "method": "POST",
+      "path": "/api/v4/system/reboot/",
+      "parameters": [],
+      "risk": "HIGH"
     }
   ]
 }
